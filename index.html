@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>SOI Viewer Participation Guide</title>
+<style>
+:root{--bg:#070910;--card:#10141f;--card2:#151b29;--line:#252d3e;--text:#f5f7fb;--muted:#9ca6ba;--accent:#7c6cff;--accent2:#d65cff;--ok:#43d98e;--warn:#ffcc66;--bad:#ff6577}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR","Noto Sans JP",system-ui,-apple-system,sans-serif;background:radial-gradient(circle at 10% 0%,#26205c 0,transparent 32%),radial-gradient(circle at 95% 80%,#312044 0,transparent 28%),var(--bg);min-height:100vh}
+.wrap{width:min(980px,92vw);margin:0 auto;padding:34px 0 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 35px #7c6cff55}
+.langs{display:flex;gap:8px;flex-wrap:wrap}.langs button{border:1px solid var(--line);background:#111621;color:var(--muted);padding:8px 12px;border-radius:11px;cursor:pointer;font:inherit;font-size:13px}.langs button.active{border-color:#877aff;color:white;background:#1a2030}
+.hero{padding:42px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,#121723ee,#0d111aee);box-shadow:0 30px 100px #0009}
+.eyebrow{color:#c9c3ff;font-size:13px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,64px);line-height:1;margin:14px 0 16px}.sub{color:var(--muted);font-size:17px;line-height:1.75;max-width:720px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.badge{padding:9px 12px;border-radius:999px;background:#171d2b;border:1px solid #293146;font-size:13px}.badge.ok{border-color:#245d49;color:#9af0ca}.badge.warn{border-color:#5f522b;color:#ffe297}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.card{border:1px solid var(--line);border-radius:22px;padding:25px;background:linear-gradient(180deg,#111620ee,#0c1018ee)}.card.full{grid-column:1/-1}.card h2{font-size:20px;margin:0 0 18px}.card p{color:var(--muted);line-height:1.7}
+.steps{display:grid;gap:11px}.step{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:12px;border-radius:15px;background:#141a27}.num{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#242b40;color:#dcd8ff;font-weight:900}.step b{display:block;margin:3px 0 4px}.step small{color:var(--muted);line-height:1.55}
+.rules{display:grid;gap:10px;padding:0;margin:0;list-style:none}.rules li{padding:13px 14px;background:#141a27;border:1px solid #20283a;border-radius:14px;line-height:1.6}.rules strong{color:#fff}
+.alert{margin-top:16px;padding:15px 17px;border-radius:15px;border:1px solid #513441;background:#22141b;color:#ffc0c7;line-height:1.65}
+.rotation{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rotation>div{padding:16px;border-radius:16px;background:#141a27}.rotation .k{font-size:12px;color:#8f99ad;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}.rotation .v{font-weight:850;line-height:1.55}
+.notice{padding:18px;border-radius:17px;background:#171522;border:1px solid #3b3355;color:#e9e4ff;line-height:1.7}
+footer{margin-top:26px;color:#606b80;text-align:center;font-size:12px}
+[data-lang]{display:none} body.lang-ko [data-lang="ko"],body.lang-ja [data-lang="ja"],body.lang-en [data-lang="en"]{display:block}
+@media(max-width:720px){.wrap{padding-top:20px}.top{align-items:flex-start;flex-direction:column}.hero{padding:28px 22px}.grid{grid-template-columns:1fr}.card.full{grid-column:auto}.rotation{grid-template-columns:1fr}h1{font-size:42px}}
+</style>
+</head>
+<body class="lang-ko">
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">S</div><span>SOI · VIEWER GUIDE</span></div>
+  <div class="langs">
+    <button class="active" data-setlang="ko">한국어</button>
+    <button data-setlang="ja">日本語</button>
+    <button data-setlang="en">English</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">ERISAK SOI · VIEWER PARTICIPATION</div>
+  <div data-lang="ko"><h1>즐겁게 같이<br>게임해요.</h1><p class="sub">빡겜보다는 같이 웃고 즐기는 시참을 지향합니다. 기본적인 매너만 지켜주시면 누구나 편하게 참여할 수 있어요.</p></div>
+  <div data-lang="ja"><h1>楽しく一緒に<br>遊びましょう。</h1><p class="sub">勝敗だけにこだわらず、みんなで楽しく遊ぶ参加型配信を目指しています。基本的なマナーを守って気軽に参加してください。</p></div>
+  <div data-lang="en"><h1>Let’s play<br>and have fun.</h1><p class="sub">Viewer games are about having fun together, not sweating every match. Keep basic manners and enjoy the game with everyone.</p></div>
+  <div class="badges"><span class="badge ok">✓ Follow 24h+</span><span class="badge">Discord Verification</span><span class="badge">Viewer Queue</span><span class="badge warn">3 Warnings = Participation Block</span></div>
+</section>
+
+<main class="grid">
+<section class="card full">
+<div data-lang="ko">
+<h2>🎮 참가 방법</h2>
+<div class="steps">
+<div class="step"><span class="num">1</span><div><b>방송 플랫폼을 팔로우해 주세요.</b><small>현재 사용 중인 방송 플랫폼 계정을 팔로우한 뒤 24시간이 지나야 참가할 수 있습니다.</small></div></div>
+<div class="step"><span class="num">2</span><div><b>Discord에서 방송 계정을 인증해 주세요.</b><small>SOI 계정 인증 페이지에서 본인이 사용하는 방송 플랫폼 계정을 연결합니다.</small></div></div>
+<div class="step"><span class="num">3</span><div><b>시참 패널에서 「참가 신청」을 눌러 주세요.</b><small>조건 확인 후 승인 대기열에 등록됩니다.</small></div></div>
+<div class="step"><span class="num">4</span><div><b>호출되면 바로 응답해 주세요.</b><small>자리를 비웠거나 호출에 응답이 없으면 다음 대기자로 넘어갈 수 있습니다.</small></div></div>
+</div>
+</div>
+<div data-lang="ja">
+<h2>🎮 参加方法</h2>
+<div class="steps">
+<div class="step"><span class="num">1</span><div><b>配信プラットフォームをフォローしてください。</b><small>フォロー後24時間が経過すると参加できます。</small></div></div>
+<div class="step"><span class="num">2</span><div><b>Discordで配信アカウントを認証してください。</b><small>SOI認証ページから利用する配信プラットフォームのアカウントを連携します。</small></div></div>
+<div class="step"><span class="num">3</span><div><b>参加パネルの「参加申請」を押してください。</b><small>条件確認後、承認待ちキューに登録されます。</small></div></div>
+<div class="step"><span class="num">4</span><div><b>呼ばれたらすぐに返事をしてください。</b><small>離席中・返答なしの場合は次の参加者へ進むことがあります。</small></div></div>
+</div>
+</div>
+<div data-lang="en">
+<h2>🎮 How to Join</h2>
+<div class="steps">
+<div class="step"><span class="num">1</span><div><b>Follow the streaming channel.</b><small>You must have been following for at least 24 hours before joining.</small></div></div>
+<div class="step"><span class="num">2</span><div><b>Verify your streaming account in Discord.</b><small>Connect the platform account you use through the SOI verification page.</small></div></div>
+<div class="step"><span class="num">3</span><div><b>Press “Join” on the viewer-party panel.</b><small>After verification, you will enter the approval queue.</small></div></div>
+<div class="step"><span class="num">4</span><div><b>Respond when you are called.</b><small>If you are away or do not respond, your turn may be passed to the next viewer.</small></div></div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<div data-lang="ko"><h2>💜 기본 규칙</h2><ul class="rules">
+<li><strong>즐겜 우선!</strong><br>과도하게 승패에 예민해지거나 분위기를 망치는 행동은 자제해 주세요.</li>
+<li><strong>남탓 · 욕설 · 비난 금지</strong><br>다른 참가자 또는 시청자에게 공격적인 언행을 하지 않습니다.</li>
+<li><strong>방송 진행을 따라주세요.</strong><br>게임 진행과 로테이션에 관한 최종 판단은 방송자 SOI가 결정합니다.</li>
+<li><strong>경고 3회</strong><br>누적 경고 3회 시 이후 시참 참여가 제한될 수 있습니다.</li>
+</ul><div class="alert">⚠ 경고 기준은 상황에 따라 SOI가 판단합니다. 고의적인 트롤링, 지속적인 욕설·비난, 반복적인 진행 방해 등이 포함될 수 있습니다.</div></div>
+<div data-lang="ja"><h2>💜 基本ルール</h2><ul class="rules">
+<li><strong>楽しむことを優先！</strong><br>勝敗に過度にこだわり、雰囲気を悪くする行為は控えてください。</li>
+<li><strong>暴言・責任転嫁・誹謗は禁止</strong><br>他の参加者や視聴者への攻撃的な発言は禁止です。</li>
+<li><strong>配信進行に従ってください。</strong><br>ゲーム進行やローテーションの最終判断はSOIが行います。</li>
+<li><strong>警告3回</strong><br>警告が3回累積すると参加を制限する場合があります。</li>
+</ul><div class="alert">⚠ 警告基準は状況に応じてSOIが判断します。故意のトロール、継続的な暴言・非難、配信進行の妨害などが含まれます。</div></div>
+<div data-lang="en"><h2>💜 Basic Rules</h2><ul class="rules">
+<li><strong>Fun comes first.</strong><br>Please do not ruin the mood by taking wins and losses too seriously.</li>
+<li><strong>No blaming, insults, or harassment.</strong><br>Do not attack other participants or viewers.</li>
+<li><strong>Follow the stream flow.</strong><br>SOI has the final say on game flow and rotations.</li>
+<li><strong>3-warning rule.</strong><br>Three accumulated warnings may result in a viewer-game participation restriction.</li>
+</ul><div class="alert">⚠ Warning decisions are made by SOI depending on the situation. Intentional trolling, repeated insults, harassment, and repeated disruption may result in warnings.</div></div>
+</section>
+
+<section class="card">
+<div data-lang="ko"><h2>🔄 로테이션</h2><div class="rotation"><div><div class="k">대기자가 있을 때</div><div class="v">1인당 기본 3판 후 교대</div></div><div><div class="k">대기자가 없을 때</div><div class="v">새 대기자가 생길 때까지 계속 참여 가능</div></div></div><p>게임 종류나 방송 진행 상황에 따라 판 수는 조정될 수 있습니다.</p></div>
+<div data-lang="ja"><h2>🔄 ローテーション</h2><div class="rotation"><div><div class="k">待機者がいる場合</div><div class="v">基本3試合ごとに交代</div></div><div><div class="k">待機者がいない場合</div><div class="v">新しい待機者が来るまで継続参加OK</div></div></div><p>ゲームや配信状況によって試合数を調整する場合があります。</p></div>
+<div data-lang="en"><h2>🔄 Rotation</h2><div class="rotation"><div><div class="k">When viewers are waiting</div><div class="v">Default: rotate after 3 games per person</div></div><div><div class="k">When nobody is waiting</div><div class="v">You may keep playing until someone joins the queue</div></div></div><p>The number of games may change depending on the game or stream situation.</p></div>
+</section>
+
+<section class="card full">
+<div data-lang="ko"><h2>📌 꼭 확인해 주세요</h2><div class="notice">시참은 <strong>팔로우 24시간 이상 + 방송 플랫폼 계정 인증</strong>이 기본 조건입니다.<br>참가 신청 후 Discord 대기열을 확인해 주세요. 호출 시 응답이 없으면 다음 참가자에게 순서가 넘어갈 수 있습니다.<br><br>모두가 즐겁게 방송을 즐길 수 있도록 기본적인 매너를 지켜주세요. ♥</div></div>
+<div data-lang="ja"><h2>📌 ご確認ください</h2><div class="notice">参加条件は基本的に <strong>フォロー24時間以上 + 配信プラットフォームアカウント認証</strong> です。<br>申請後はDiscordの待機列を確認してください。呼び出しに返答がない場合、次の参加者へ順番が移ることがあります。<br><br>みんなが楽しく配信を楽しめるよう、基本的なマナーを守ってください。♥</div></div>
+<div data-lang="en"><h2>📌 Please Note</h2><div class="notice">The basic requirement is <strong>24+ hours following + streaming-platform account verification</strong>.<br>After applying, check the Discord queue. If you do not respond when called, your turn may be passed to the next viewer.<br><br>Please keep basic manners so everyone can enjoy the stream. ♥</div></div>
+</section>
+</main>
+
+<footer>SOI · ERISAK SOI · Viewer Participation Guide</footer>
+</div>
+<script>
+const buttons=document.querySelectorAll('[data-setlang]');
+function setLang(lang){document.body.className='lang-'+lang;document.documentElement.lang=lang==='ko'?'ko':lang==='ja'?'ja':'en';buttons.forEach(b=>b.classList.toggle('active',b.dataset.setlang===lang));localStorage.setItem('soi-guide-lang',lang)}
+buttons.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.setlang)));
+const saved=localStorage.getItem('soi-guide-lang');if(saved&&['ko','ja','en'].includes(saved))setLang(saved);
+</script>
+</body>
+</html>
