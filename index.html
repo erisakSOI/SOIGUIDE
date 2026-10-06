@@ -3,139 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>서버 점검 중</title>
-
+  <title>서버 상태 확인 중</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin:0; padding:0; box-sizing:border-box; }
     body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background:
-        radial-gradient(circle at top, #1f2937 0%, #0f172a 35%, #020617 100%);
-      font-family: Arial, "Noto Sans KR", "Noto Sans JP", sans-serif;
-      color: white;
+      min-height:100vh; display:flex; justify-content:center; align-items:center;
+      background:radial-gradient(circle at top,#1f2937 0%,#0f172a 35%,#020617 100%);
+      font-family:Arial,"Noto Sans KR","Noto Sans JP",sans-serif; color:white;
     }
-
     .box {
-      width: min(90%, 560px);
-      padding: 50px 40px;
-      text-align: center;
-
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-
-      box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      width:min(90%,560px); padding:50px 40px; text-align:center;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+      border-radius:24px; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
     }
-
-    .language {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 32px;
-    }
-
+    .language { display:flex; justify-content:center; gap:8px; margin-bottom:32px; flex-wrap:wrap; }
     .language button {
-      padding: 8px 14px;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 999px;
-
-      background: rgba(255,255,255,0.05);
-      color: rgba(255,255,255,0.6);
-
-      cursor: pointer;
-      transition: 0.2s;
+      padding:8px 14px; border:1px solid rgba(255,255,255,.1); border-radius:999px;
+      background:rgba(255,255,255,.05); color:rgba(255,255,255,.6); cursor:pointer; transition:.2s;
     }
-
-    .language button:hover {
-      background: rgba(255,255,255,0.1);
-      color: white;
-    }
-
-    .language button.active {
-      background: white;
-      color: #0f172a;
-    }
-
+    .language button:hover { background:rgba(255,255,255,.1); color:white; }
+    .language button.active { background:white; color:#0f172a; }
     .icon {
-      width: 70px;
-      height: 70px;
-      margin: 0 auto 25px;
-
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-
-      font-size: 32px;
+      width:70px; height:70px; margin:0 auto 25px; display:flex; justify-content:center; align-items:center;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1); border-radius:20px; font-size:32px;
     }
-
-    h1 {
-      font-size: clamp(26px, 5vw, 34px);
-      margin-bottom: 14px;
-      letter-spacing: -1px;
-    }
-
-    p {
-      color: rgba(255, 255, 255, 0.55);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
+    h1 { font-size:clamp(26px,5vw,34px); margin-bottom:14px; letter-spacing:-1px; }
+    p { color:rgba(255,255,255,.55); font-size:15px; line-height:1.7; }
     .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-
-      margin-top: 28px;
-      padding: 10px 16px;
-
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 13px;
+      display:inline-flex; align-items:center; gap:9px; margin-top:28px; padding:10px 16px;
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+      border-radius:999px; color:rgba(255,255,255,.7); font-size:13px;
     }
-
     .dot {
-      width: 8px;
-      height: 8px;
-
-      border-radius: 50%;
-      background: #f59e0b;
-      box-shadow: 0 0 12px #f59e0b;
-
-      animation: blink 1.5s infinite;
+      width:8px; height:8px; border-radius:50%; background:#f59e0b; box-shadow:0 0 12px #f59e0b;
+      animation:blink 1.5s infinite;
     }
-
-    @keyframes blink {
-      50% {
-        opacity: 0.25;
-      }
-    }
+    @keyframes blink { 50% { opacity:.25; } }
+    @media (max-width:480px) { .box { padding:40px 24px; border-radius:20px; } }
   </style>
 </head>
-
 <body>
-
   <main class="box">
-
     <div class="language">
       <button class="active" onclick="changeLanguage('ko', this)">한국어</button>
       <button onclick="changeLanguage('en', this)">English</button>
@@ -143,65 +52,110 @@
     </div>
 
     <div class="icon">⚙️</div>
-
-    <h1 id="title">
-      현재 서버는 점검 중입니다!
-    </h1>
-
-    <p id="description">
-      더 안정적인 서비스를 위해 서버를 점검하고 있습니다.<br>
-      잠시 후 다시 접속해 주세요.
-    </p>
+    <h1 id="title">서버 상태를 확인하고 있습니다...</h1>
+    <p id="description">서버가 정상이라면 자동으로 홈페이지로 이동합니다.<br>연결되지 않으면 점검 화면이 표시됩니다.</p>
 
     <div class="status">
       <span class="dot"></span>
-      <span id="statusText">서버 점검 진행 중</span>
+      <span id="statusText">서버 연결 확인 중</span>
     </div>
-
   </main>
 
   <script>
+    const SERVER_URL = "https://erisaksoi.kro.kr/";
+    const TIMEOUT_MS = 5000;
+    const RETRY_MS = 15000;
+
+    let currentLanguage = "ko";
+    let maintenance = false;
+
     const languages = {
       ko: {
-        title: "현재 서버는 점검 중입니다!",
-        description:
-          "더 안정적인 서비스를 위해 서버를 점검하고 있습니다.<br>잠시 후 다시 접속해 주세요.",
-        status: "서버 점검 진행 중"
+        checkingTitle: "서버 상태를 확인하고 있습니다...",
+        checkingDescription: "서버가 정상이라면 자동으로 홈페이지로 이동합니다.<br>연결되지 않으면 점검 화면이 표시됩니다.",
+        checkingStatus: "서버 연결 확인 중",
+        maintenanceTitle: "현재 서버는 점검 중입니다!",
+        maintenanceDescription: "더 안정적인 서비스를 위해 서버를 점검하고 있습니다.<br>잠시 후 다시 접속해 주세요.",
+        maintenanceStatus: "서버 점검 진행 중"
       },
-
       en: {
-        title: "The server is currently under maintenance!",
-        description:
-          "We are performing maintenance to provide a more stable service.<br>Please try again later.",
-        status: "Maintenance in progress"
+        checkingTitle: "Checking server status...",
+        checkingDescription: "If the server is online, you will be redirected automatically.<br>If it is unavailable, the maintenance page will remain.",
+        checkingStatus: "Checking server connection",
+        maintenanceTitle: "The server is currently under maintenance!",
+        maintenanceDescription: "We are performing maintenance to provide a more stable service.<br>Please try again later.",
+        maintenanceStatus: "Maintenance in progress"
       },
-
       ja: {
-        title: "現在サーバーはメンテナンス中です！",
-        description:
-          "より安定したサービスをご提供するため、サーバーのメンテナンスを行っています。<br>しばらくしてから再度アクセスしてください。",
-        status: "メンテナンス中"
+        checkingTitle: "サーバーの状態を確認しています...",
+        checkingDescription: "サーバーが正常な場合は自動的にホームページへ移動します。<br>接続できない場合はメンテナンス画面を表示します。",
+        checkingStatus: "サーバー接続確認中",
+        maintenanceTitle: "現在サーバーはメンテナンス中です！",
+        maintenanceDescription: "より安定したサービスをご提供するため、サーバーのメンテナンスを行っています。<br>しばらくしてから再度アクセスしてください。",
+        maintenanceStatus: "メンテナンス中"
       }
     };
 
-    function changeLanguage(lang, button) {
-      document.documentElement.lang = lang;
+    function render() {
+      const t = languages[currentLanguage];
+      const title = document.getElementById("title");
+      const description = document.getElementById("description");
+      const statusText = document.getElementById("statusText");
 
-      document.getElementById("title").innerHTML =
-        languages[lang].title;
-
-      document.getElementById("description").innerHTML =
-        languages[lang].description;
-
-      document.getElementById("statusText").innerHTML =
-        languages[lang].status;
-
-      document.querySelectorAll(".language button")
-        .forEach(btn => btn.classList.remove("active"));
-
-      button.classList.add("active");
+      if (maintenance) {
+        document.title = t.maintenanceTitle;
+        title.innerHTML = t.maintenanceTitle;
+        description.innerHTML = t.maintenanceDescription;
+        statusText.innerHTML = t.maintenanceStatus;
+      } else {
+        document.title = t.checkingTitle;
+        title.innerHTML = t.checkingTitle;
+        description.innerHTML = t.checkingDescription;
+        statusText.innerHTML = t.checkingStatus;
+      }
     }
-  </script>
 
+    function changeLanguage(lang, button) {
+      currentLanguage = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".language button").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+      render();
+    }
+
+    async function checkServer() {
+      maintenance = false;
+      render();
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+      try {
+        await fetch(SERVER_URL + "?health_check=" + Date.now(), {
+          method: "GET",
+          mode: "no-cors",
+          cache: "no-store",
+          signal: controller.signal
+        });
+
+        clearTimeout(timer);
+
+        // 연결 성공 = 서버 살아있음 → 본 홈페이지로 이동
+        window.location.replace(SERVER_URL);
+      } catch (error) {
+        clearTimeout(timer);
+
+        // 연결 실패 = 서버 꺼짐/접속불가 → 점검 화면
+        maintenance = true;
+        render();
+      }
+    }
+
+    checkServer();
+
+    setInterval(() => {
+      if (maintenance) checkServer();
+    }, RETRY_MS);
+  </script>
 </body>
 </html>
